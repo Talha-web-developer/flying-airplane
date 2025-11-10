@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airplane Takeoff Animation</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(to top, #87CEEB 70%, #ffffff 100%);
+    height: 100vh;
+    position: relative;
+  }
+
+  .runway {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 120px;
+    background: #2f2f2f;
+    border-top: 5px solid #555;
+    box-shadow: inset 0 5px #444;
+  }
+
+  .runway::before {
+    content: "";
+    position: absolute;
+    top: 45%;
+    width: 100%;
+    height: 10px;
+    background: repeating-linear-gradient(
+      to right,
+      #fff 0,
+      #fff 60px,
+      transparent 60px,
+      transparent 120px
+    );
+  }
+
+  .plane {
+    position: absolute;
+    bottom: 100px;
+    left: -200px;
+    width: 180px;
+    animation: takeoff 1s ease-in forwards infinite;
+  }
+
+  @keyframes takeoff {
+    0% {
+      transform: translate(0, 0) rotate(0deg);
+      bottom: 100px;
+    }
+    50% {
+      transform: translate(400px, 0) rotate(10deg);
+      bottom: 100px;
+    }
+    100% {
+      transform: translate(900px, -300px) rotate(15deg);
+      bottom: 400px;
+      opacity: 0.8;
+    }
+  }
+</style>
+</head>
+<body>
+
+<img src="pngtree-realistic-passenger-airplane-in-mid-flight-isolated-on-transparent-background-png-image_15788014.png" alt="Airplane" class="plane">
+<div class="runway"></div>
+
+</body>
+</html>
